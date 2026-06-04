@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Wisdom Hotel.luxury</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 50:'#f0f3f9', 100:'#d9e0f0', 200:'#b3c1e0', 300:'#8da2d1', 400:'#6783c1', 500:'#4164b2', 600:'#34508e', 700:'#273c6b', 800:'#1a2847', 900:'#0d1424', 950:'#060a12' },
+                        gold: { 50:'#fdf9ef', 100:'#f9f0d5', 200:'#f2e0aa', 300:'#eacc7a', 400:'#e2b94e', 500:'#d4af37', 600:'#b8942a', 700:'#8c7020', 800:'#604b15', 900:'#34290b' },
+                        cream: { 50:'#fefdfb', 100:'#fdf9f0', 200:'#faf3e1', 300:'#f5e9cc', 400:'#f0deb7', 500:'#ebd3a2' }
+                    },
+                    fontFamily: { poppins: ['Poppins', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        .gold-gradient { background: linear-gradient(135deg, #d4af37 0%, #f2e0aa 50%, #d4af37 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4,0,0.2,1); }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .btn-gold { background: linear-gradient(135deg, #d4af37, #e2b94e); transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .btn-gold::before { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent); transition:left 0.5s ease; }
+        .btn-gold:hover::before { left:100%; }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,175,55,0.4); }
+        .divider-gold { width: 80px; height: 2px; background: linear-gradient(90deg, #d4af37, #f2e0aa); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d1424; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+        .mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+        .mobile-menu.open { transform: translateX(0); }
+        .gallery-item { transition: all 0.5s cubic-bezier(0.4,0,0.2,1); }
+        .gallery-item:hover { transform: scale(1.02); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay { opacity: 0; transition: all 0.4s ease; }
+        .lightbox { opacity: 0; pointer-events: none; transition: all 0.3s ease; }
+        .lightbox.active { opacity: 1; pointer-events: all; }
+    </style>
+</head>
+<body class="bg-navy-950 text-white overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center">
+                        <span class="text-navy-950 font-bold text-lg">W</span>
+                    </div>
+                    <span class="text-xl font-bold tracking-wide">Wisdom Hotel<span class="text-gold-400">.luxury</span></span>
+                </a>
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="index.html" class="text-white/80 font-medium text-sm tracking-wider hover:text-gold-400 transition-colors">HOME</a>
+                    <a href="about.html" class="text-white/80 font-medium text-sm tracking-wider hover:text-gold-400 transition-colors">ABOUT</a>
+                    <a href="rooms.html" class="text-white/80 font-medium text-sm tracking-wider hover:text-gold-400 transition-colors">ROOMS</a>
+                    <a href="dining.html" class="text-white/80 font-medium text-sm tracking-wider hover:text-gold-400 transition-colors">DINING</a>
+                    <a href="experiences.html" class="text-white/80 font-medium text-sm tracking-wider hover:text-gold-400 transition-colors">EXPERIENCES</a>
+                    <a href="gallery.html" class="text-gold-400 font-medium text-sm tracking-wider hover:text-gold-300 transition-colors">GALLERY</a>
+                    <a href="contact.html" class="btn-gold px-6 py-2.5 rounded-full text-navy-950 font-semibold text-sm tracking-wider">BOOK NOW</a>
+                </div>
+                <button id="menuBtn" class="lg:hidden text-white p-2">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-navy-950/98 flex flex-col items-center justify-center gap-6">
+        <button id="closeMenu" class="absolute top-6 right-6 text-white p-2">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <a href="index.html" class="text-2xl font-semibold text-white/80 hover:text-gold-400 transition-colors">Home</a>
+        <a href="about.html" class="text-2xl font-semibold text-white/80 hover:text-gold-400 transition-colors">About</a>
+        <a href="rooms.html" class="text-2xl font-semibold text-white/80 hover:text-gold-400 transition-colors">Rooms</a>
+        <a href="dining.html" class="text-2xl font-semibold text-white/80 hover:text-gold-400 transition-colors">Dining</a>
+        <a href="experiences.html" class="text-2xl font-semibold text-white/80 hover:text-gold-400 transition-colors">Experiences</a>
+        <a href="gallery.html" class="text-2xl font-semibold text-gold-400">Gallery</a>
+        <a href="contact.html" class="btn-gold px-8 py-3 rounded-full text-navy-950 font-bold text-lg mt-4">Book Now</a>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="relative h-[60vh] min-h-[400px] flex items-center" style="background: linear-gradient(135deg, rgba(13,20,36,0.9) 0%, rgba(39,60,107,0.8) 50%, rgba(212,175,55,0.2) 100%), url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1920&q=80') center/cover no-repeat;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-20">
+            <p class="text-gold-400 font-medium tracking-[0.3em] text-sm mb-4 fade-in">VISUAL JOURNEY</p>
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold mb-4 fade-in" style="transition-delay:0.1s">Our <span class="gold-gradient">Gallery</span></h1>
+            <p class="text-white/60 text-lg max-w-xl fade-in" style="transition-delay:0.2s">Explore the beauty and elegance of Wisdom Hotel.luxury</p>
+        </div>
+    </section>
+
+    <!-- Filter Tabs -->
+    <section class="py-8 bg-navy-900/50 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="filter-btn active px-6 py-2 rounded-full text-sm font-semibold bg-gold-400 text-navy-950 transition-all" data-filter="all">All</button>
+                <button class="filter-btn px-6 py-2 rounded-full text-sm font-semibold bg-navy-800 text-white/70 hover:bg-navy-700 transition-all" data-filter="rooms">Rooms</button>
+                <button class="filter-btn px-6 py-2 rounded-full text-sm font-semibold bg-navy-800 text-white/70 hover:bg-navy-700 transition-all" data-filter="dining">Dining</button>
+                <button class="filter-btn px-6 py-2 rounded-full text-sm font-semibold bg-navy-800 text-white/70 hover:bg-navy-700 transition-all" data-filter="spa">Spa & Wellness</button>
+                <button class="filter-btn px-6 py-2 rounded-full text-sm font-semibold bg-navy-800 text-white/70 hover:bg-navy-700 transition-all" data-filter="exterior">Exterior</button>
+                <button class="filter-btn px-6 py-2 rounded-full text-sm font-semibold bg-navy-800 text-white/70 hover:bg-navy-700 transition-all" data-filter="events">Events</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="py-16 bg-navy-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Row 1 -->
+                <div class="gallery-item fade-in rounded-2xl overflow-hidden cursor-pointer relative aspect-[4/3]" data-category="rooms">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80" alt="Deluxe Room" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-gold-400 text-sm font-medium">ROOMS</p>
+                            <h3 class="text-xl font-bold">Deluxe Room</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in rounded-2xl overflow-hidden cursor-pointer relative aspect-[4/3]" data-category="dining">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="The Grand Brasserie" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-gold-400 text-sm font-medium">DINING</p>
+                            <h3 class="text-xl font-bold">The Grand Brasserie</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in rounded-2xl overflow-hidden cursor-pointer relative aspect-[4/3]" data-category="spa">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&q=80" alt="Luxury Spa" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-gold-400 text-sm font-medium">SPA</p>
+                            <h3 class="text-xl font-bold">Luxury Spa Treatment</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="gallery-item fade-in rounded-2xl overflow-hidden cursor-pointer relative aspect-[4/3]" data-category="exterior">
+                    <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80" alt="Hotel Exterior" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-gold-400 text-sm font-medium">EXTERIOR</p>
+                            <h3 class="text-xl font-bold">Grand Entrance</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in rounded-2xl overflow-hidden cursor-pointer relative aspect-[4/3]" data-category="rooms">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d955e7c5e?w=800&q=80" alt="Executive Suite" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-gold-400 text-sm font-medium">ROOMS</p>
+                            <h3 class="text-xl font-bold">Executive Suite</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in rounded-2xl overflow-hidden cursor-pointer relative aspect-[4/3]" data-category="dining">
+                    <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800&q=80" alt="Sakura Restaurant" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-gold-400 text-sm font-medium">DINING</p>
+                            <h3 class="text-xl font-bold">Sakura Omakase</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="gallery-item fade-in rounded-2xl overflow-hidden cursor-pointer relative aspect-[4/3]" data-category="spa">
+                    <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=80" alt="Infinity Pool" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-gold-400 text-sm font-medium">SPA & WELLNESS</p>
+                            <h3 class="text-xl font-bold">Rooftop Infinity Pool</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in rounded-2xl overflow-hidden cursor-pointer relative aspect-[4/3]" data-category="events">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80" alt="Grand Ballroom" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-gold-400 text-sm font-medium">EVENTS</p>
+                            <h3 class="text-xl font-bold">Grand Ballroom</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in rounded-2xl overflow-hidden cursor-pointer relative aspect-[4/3]" data-category="rooms">
+                    <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80" alt="Presidential Suite" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-gold-400 text-sm font-medium">ROOMS</p>
+                            <h3 class="text-xl font-bold">Presidential Suite</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="gallery-item fade-in rounded-2xl overflow-hidden cursor-pointer relative aspect-[4/3]" data-category="exterior">
+                    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&q=80" alt="Hotel Lobby" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-gold-400 text-sm font-medium">EXTERIOR</p>
+                            <h3 class="text-xl font-bold">Crystal Lobby</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in rounded-2xl overflow-hidden cursor-pointer relative aspect-[4/3]" data-category="dining">
+                    <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=800&q=80" alt="Skyline Lounge" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-gold-400 text-sm font-medium">DINING</p>
+                            <h3 class="text-xl font-bold">Skyline Lounge</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in rounded-2xl overflow-hidden cursor-pointer relative aspect-[4/3]" data-category="events">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&q=80" alt="Garden Party" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-gold-400 text-sm font-medium">EVENTS</p>
+                            <h3 class="text-xl font-bold">Garden Gala</h3>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 bg-navy-900/50 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-4 text-center fade-in">
+            <p class="text-gold-400 font-medium tracking-[0.3em] text-sm mb-4">EXPERIENCE IT YOURSELF</p>
+            <h2 class="text-4xl sm:text-5xl font-bold mb-6">Book Your <span class="text-gold-400">Stay</span></h2>
+            <p class="text-white/70 mb-10 max-w-xl mx-auto">The photos are beautiful, but the experience is extraordinary. Reserve your room and see why Wisdom Hotel.luxury is rated among the world's best.</p>
+            <a href="contact.html" class="btn-gold inline-block px-10 py-4 rounded-full text-navy-950 font-bold text-lg tracking-wider">RESERVE NOW</a>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox fixed inset-0 z-[100] bg-navy-950/95 flex items-center justify-center p-4">
+        <button id="closeLightbox" class="absolute top-6 right-6 text-white/70 hover:text-white p-2">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl">
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 border-t border-white/5 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center">
+                            <span class="text-navy-950 font-bold text-lg">W</span>
+                        </div>
+                        <span class="text-lg font-bold">Wisdom Hotel<span class="text-gold-400">.luxury</span></span>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed">Where timeless elegance meets modern luxury.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gold-400 mb-4 tracking-wider text-sm">QUICK LINKS</h4>
+                    <div class="space-y-3">
+                        <a href="about.html" class="block text-white/50 hover:text-gold-400 transition-colors text-sm">About Us</a>
+                        <a href="rooms.html" class="block text-white/50 hover:text-gold-400 transition-colors text-sm">Rooms & Suites</a>
+                        <a href="dining.html" class="block text-white/50 hover:text-gold-400 transition-colors text-sm">Dining</a>
+                        <a href="experiences.html" class="block text-white/50 hover:text-gold-400 transition-colors text-sm">Experiences</a>
+                        <a href="gallery.html" class="block text-white/50 hover:text-gold-400 transition-colors text-sm">Gallery</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gold-400 mb-4 tracking-wider text-sm">CONTACT</h4>
+                    <div class="space-y-3 text-white/50 text-sm">
+                        <p>123 Luxury Avenue, New York, NY 10001, USA</p>
+                        <p class="text-gold-400">+1 234 567 8910</p>
+                        <p class="text-gold-400">info@wisdomhotel.com</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gold-400 mb-4 tracking-wider text-sm">NEWSLETTER</h4>
+                    <p class="text-white/50 text-sm mb-4">Subscribe for exclusive offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-navy-800 border border-white/10 rounded-l-full px-4 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-gold-400 flex-1">
+                        <button class="btn-gold px-4 py-2.5 rounded-r-full text-navy-950 font-bold text-sm">→</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 text-center">
+                <p class="text-white/30 text-sm">© 2026 Wisdom Hotel.luxury. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Customer Care Button -->
+    <a href="#" class="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-gold-400 to-gold-500 text-navy-950 px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        Customer Care
+    </a>
+
+    <!-- Tawk.to Script -->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6a21922693e66a1c296d7d63/1jq9i5ple';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('bg-navy-950/95', 'shadow-lg');
+            else navbar.classList.remove('bg-navy-950/95', 'shadow-lg');
+        });
+
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+        closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Gallery filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gold-400', 'text-navy-950');
+                    b.classList.add('bg-navy-800', 'text-white/70');
+                });
+                btn.classList.add('bg-gold-400', 'text-navy-950');
+                btn.classList.remove('bg-navy-800', 'text-white/70');
+
+                const filter = btn.dataset.filter;
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const closeLightbox = document.getElementById('closeLightbox');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add('active');
+            });
+        });
+
+        closeLightbox.addEventListener('click', () => lightbox.classList.remove('active'));
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) lightbox.classList.remove('active');
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') lightbox.classList.remove('active');
+        });
+    </script>
+</body>
+</html>

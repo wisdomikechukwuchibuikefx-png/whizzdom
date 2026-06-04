@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms & Suites | Wisdom Hotel.luxury</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 50:'#f0f3f9', 100:'#d9e0f0', 200:'#b3c1e0', 300:'#8da2d1', 400:'#6783c1', 500:'#4164b2', 600:'#34508e', 700:'#273c6b', 800:'#1a2847', 900:'#0d1424', 950:'#060a12' },
+                        gold: { 50:'#fdf9ef', 100:'#f9f0d5', 200:'#f2e0aa', 300:'#eacc7a', 400:'#e2b94e', 500:'#d4af37', 600:'#b8942a', 700:'#8c7020', 800:'#604b15', 900:'#34290b' },
+                        cream: { 50:'#fefdfb', 100:'#fdf9f0', 200:'#faf3e1', 300:'#f5e9cc', 400:'#f0deb7', 500:'#ebd3a2' }
+                    },
+                    fontFamily: { poppins: ['Poppins', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        .gold-gradient { background: linear-gradient(135deg, #d4af37 0%, #f2e0aa 50%, #d4af37 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4,0,0.2,1); }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .slide-left { opacity: 0; transform: translateX(-50px); transition: all 0.8s cubic-bezier(0.4,0,0.2,1); }
+        .slide-left.visible { opacity: 1; transform: translateX(0); }
+        .slide-right { opacity: 0; transform: translateX(50px); transition: all 0.8s cubic-bezier(0.4,0,0.2,1); }
+        .slide-right.visible { opacity: 1; transform: translateX(0); }
+        .btn-gold { background: linear-gradient(135deg, #d4af37, #e2b94e); transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .btn-gold::before { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent); transition:left 0.5s ease; }
+        .btn-gold:hover::before { left:100%; }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,175,55,0.4); }
+        .divider-gold { width: 80px; height: 2px; background: linear-gradient(90deg, #d4af37, #f2e0aa); }
+        .card-hover { transition: all 0.5s cubic-bezier(0.4,0,0.2,1); }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d1424; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+        .mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+        .mobile-menu.open { transform: translateX(0); }
+    </style>
+</head>
+<body class="bg-navy-950 text-white overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center">
+                        <span class="text-navy-950 font-bold text-lg">W</span>
+                    </div>
+                    <span class="text-xl font-bold tracking-wide">Wisdom Hotel<span class="text-gold-400">.luxury</span></span>
+                </a>
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="index.html" class="text-white/80 font-medium text-sm tracking-wider hover:text-gold-400 transition-colors">HOME</a>
+                    <a href="about.html" class="text-white/80 font-medium text-sm tracking-wider hover:text-gold-400 transition-colors">ABOUT</a>
+                    <a href="rooms.html" class="text-gold-400 font-medium text-sm tracking-wider hover:text-gold-300 transition-colors">ROOMS</a>
+                    <a href="dining.html" class="text-white/80 font-medium text-sm tracking-wider hover:text-gold-400 transition-colors">DINING</a>
+                    <a href="experiences.html" class="text-white/80 font-medium text-sm tracking-wider hover:text-gold-400 transition-colors">EXPERIENCES</a>
+                    <a href="gallery.html" class="text-white/80 font-medium text-sm tracking-wider hover:text-gold-400 transition-colors">GALLERY</a>
+                    <a href="contact.html" class="btn-gold px-6 py-2.5 rounded-full text-navy-950 font-semibold text-sm tracking-wider">BOOK NOW</a>
+                </div>
+                <button id="menuBtn" class="lg:hidden text-white p-2">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-navy-950/98 flex flex-col items-center justify-center gap-6">
+        <button id="closeMenu" class="absolute top-6 right-6 text-white p-2">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <a href="index.html" class="text-2xl font-semibold text-white/80 hover:text-gold-400 transition-colors">Home</a>
+        <a href="about.html" class="text-2xl font-semibold text-white/80 hover:text-gold-400 transition-colors">About</a>
+        <a href="rooms.html" class="text-2xl font-semibold text-gold-400">Rooms</a>
+        <a href="dining.html" class="text-2xl font-semibold text-white/80 hover:text-gold-400 transition-colors">Dining</a>
+        <a href="experiences.html" class="text-2xl font-semibold text-white/80 hover:text-gold-400 transition-colors">Experiences</a>
+        <a href="gallery.html" class="text-2xl font-semibold text-white/80 hover:text-gold-400 transition-colors">Gallery</a>
+        <a href="contact.html" class="btn-gold px-8 py-3 rounded-full text-navy-950 font-bold text-lg mt-4">Book Now</a>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="relative h-[60vh] min-h-[400px] flex items-center" style="background: linear-gradient(135deg, rgba(13,20,36,0.9) 0%, rgba(39,60,107,0.8) 50%, rgba(212,175,55,0.2) 100%), url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1920&q=80') center/cover no-repeat;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-20">
+            <p class="text-gold-400 font-medium tracking-[0.3em] text-sm mb-4 fade-in">ACCOMMODATIONS</p>
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold mb-4 fade-in" style="transition-delay:0.1s">Rooms & <span class="gold-gradient">Suites</span></h1>
+            <p class="text-white/60 text-lg max-w-xl fade-in" style="transition-delay:0.2s">Discover our collection of exquisitely designed rooms and suites</p>
+        </div>
+    </section>
+
+    <!-- Room Categories -->
+    <section class="py-24 bg-navy-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Deluxe Room -->
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-24 fade-in">
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80" alt="Deluxe Room" class="w-full h-[400px] object-cover">
+                    <div class="absolute top-4 left-4 bg-gold-400 text-navy-950 px-4 py-1 rounded-full text-sm font-bold">From $399/night</div>
+                </div>
+                <div>
+                    <p class="text-gold-400 font-medium tracking-[0.2em] text-sm mb-2">CLASSIC ELEGANCE</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-4">Deluxe Room</h2>
+                    <div class="divider-gold mb-6"></div>
+                    <p class="text-white/70 leading-relaxed mb-6">Experience refined comfort in our Deluxe Rooms. Featuring premium king-size beds, marble bathrooms, and stunning city views, each room is a sanctuary of calm and sophistication.</p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-2 text-white/60 text-sm">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                            42 sqm
+                        </div>
+                        <div class="flex items-center gap-2 text-white/60 text-sm">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                            City View
+                        </div>
+                        <div class="flex items-center gap-2 text-white/60 text-sm">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                            King Bed
+                        </div>
+                        <div class="flex items-center gap-2 text-white/60 text-sm">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                            Marble Bath
+                        </div>
+                    </div>
+                    <a href="contact.html" class="btn-gold inline-block px-8 py-3 rounded-full text-navy-950 font-bold text-sm">BOOK NOW</a>
+                </div>
+            </div>
+
+            <!-- Executive Suite -->
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-24 fade-in">
+                <div class="order-2 lg:order-1">
+                    <p class="text-gold-400 font-medium tracking-[0.2em] text-sm mb-2">PREFERRED CHOICE</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-4">Executive Suite</h2>
+                    <div class="divider-gold mb-6"></div>
+                    <p class="text-white/70 leading-relaxed mb-6">Elevate your stay in our Executive Suites. Featuring separate living areas, premium amenities, and panoramic views — ideal for business travelers and discerning guests.</p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-2 text-white/60 text-sm">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                            68 sqm
+                        </div>
+                        <div class="flex items-center gap-2 text-white/60 text-sm">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                            Panoramic View
+                        </div>
+                        <div class="flex items-center gap-2 text-white/60 text-sm">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                            Living Room
+                        </div>
+                        <div class="flex items-center gap-2 text-white/60 text-sm">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                            Mini Bar
+                        </div>
+                    </div>
+                    <a href="contact.html" class="btn-gold inline-block px-8 py-3 rounded-full text-navy-950 font-bold text-sm">BOOK NOW</a>
+                </div>
+                <div class="order-1 lg:order-2 relative rounded-2xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d955e7c5e?w=800&q=80" alt="Executive Suite" class="w-full h-[400px] object-cover">
+                    <div class="absolute top-4 right-4 bg-gold-400 text-navy-950 px-4 py-1 rounded-full text-sm font-bold">From $599/night</div>
+                </div>
+            </div>
+
+            <!-- Presidential Suite -->
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-24 fade-in">
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80" alt="Presidential Suite" class="w-full h-[400px] object-cover">
+                    <div class="absolute top-4 left-4 bg-gold-400 text-navy-950 px-4 py-1 rounded-full text-sm font-bold">From $1,299/night</div>
+                </div>
+                <div>
+                    <p class="text-gold-400 font-medium tracking-[0.2em] text-sm mb-2">THE PINNACLE</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-4">Presidential Suite</h2>
+                    <div class="divider-gold mb-6"></div>
+                    <p class="text-white/70 leading-relaxed mb-6">The crown jewel of our accommodations. The Presidential Suite features a private terrace, personal butler service, dining room, and bespoke furnishings for the ultimate luxury experience.</p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-2 text-white/60 text-sm">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                            150 sqm
+                        </div>
+                        <div class="flex items-center gap-2 text-white/60 text-sm">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                            Private Terrace
+                        </div>
+                        <div class="flex items-center gap-2 text-white/60 text-sm">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                            Butler Service
+                        </div>
+                        <div class="flex items-center gap-2 text-white/60 text-sm">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                            Dining Room
+                        </div>
+                    </div>
+                    <a href="contact.html" class="btn-gold inline-block px-8 py-3 rounded-full text-navy-950 font-bold text-sm">BOOK NOW</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Amenities -->
+    <section class="py-24 bg-navy-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <p class="text-gold-400 font-medium tracking-[0.3em] text-sm mb-4">IN EVERY ROOM</p>
+                <h2 class="text-4xl sm:text-5xl font-bold mb-6">Premium <span class="text-gold-400">Amenities</span></h2>
+                <div class="divider-gold mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="fade-in text-center p-6">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gold-400/10 flex items-center justify-center">
+                        <svg class="w-7 h-7 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                    </div>
+                    <h3 class="font-bold mb-2">Luxury Bedding</h3>
+                    <p class="text-white/50 text-sm">Egyptian cotton sheets, goose down pillows</p>
+                </div>
+                <div class="fade-in text-center p-6" style="transition-delay:0.1s">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gold-400/10 flex items-center justify-center">
+                        <svg class="w-7 h-7 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </div>
+                    <h3 class="font-bold mb-2">Smart Controls</h3>
+                    <p class="text-white/50 text-sm">Lighting, temperature, entertainment at your fingertips</p>
+                </div>
+                <div class="fade-in text-center p-6" style="transition-delay:0.2s">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gold-400/10 flex items-center justify-center">
+                        <svg class="w-7 h-7 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    </div>
+                    <h3 class="font-bold mb-2">Marble Bathroom</h3>
+                    <p class="text-white/50 text-sm">Rain shower, deep soaking tub, premium toiletries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 bg-navy-950">
+        <div class="max-w-4xl mx-auto px-4 text-center fade-in">
+            <p class="text-gold-400 font-medium tracking-[0.3em] text-sm mb-4">SPECIAL OFFER</p>
+            <h2 class="text-4xl sm:text-5xl font-bold mb-6">Book 3 Nights, <span class="text-gold-400">Save 20%</span></h2>
+            <div class="divider-gold mx-auto mb-8"></div>
+            <p class="text-white/70 mb-10 max-w-xl mx-auto">Enjoy an exclusive discount when you book a minimum 3-night stay. Experience the pinnacle of luxury at unbeatable value.</p>
+            <a href="contact.html" class="btn-gold inline-block px-10 py-4 rounded-full text-navy-950 font-bold text-lg tracking-wider">RESERVE YOUR SUITE</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 border-t border-white/5 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center">
+                            <span class="text-navy-950 font-bold text-lg">W</span>
+                        </div>
+                        <span class="text-lg font-bold">Wisdom Hotel<span class="text-gold-400">.luxury</span></span>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed">Where timeless elegance meets modern luxury.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gold-400 mb-4 tracking-wider text-sm">QUICK LINKS</h4>
+                    <div class="space-y-3">
+                        <a href="about.html" class="block text-white/50 hover:text-gold-400 transition-colors text-sm">About Us</a>
+                        <a href="rooms.html" class="block text-white/50 hover:text-gold-400 transition-colors text-sm">Rooms & Suites</a>
+                        <a href="dining.html" class="block text-white/50 hover:text-gold-400 transition-colors text-sm">Dining</a>
+                        <a href="experiences.html" class="block text-white/50 hover:text-gold-400 transition-colors text-sm">Experiences</a>
+                        <a href="gallery.html" class="block text-white/50 hover:text-gold-400 transition-colors text-sm">Gallery</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gold-400 mb-4 tracking-wider text-sm">CONTACT</h4>
+                    <div class="space-y-3 text-white/50 text-sm">
+                        <p>123 Luxury Avenue, New York, NY 10001, USA</p>
+                        <p class="text-gold-400">+1 234 567 8910</p>
+                        <p class="text-gold-400">info@wisdomhotel.com</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gold-400 mb-4 tracking-wider text-sm">NEWSLETTER</h4>
+                    <p class="text-white/50 text-sm mb-4">Subscribe for exclusive offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-navy-800 border border-white/10 rounded-l-full px-4 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-gold-400 flex-1">
+                        <button class="btn-gold px-4 py-2.5 rounded-r-full text-navy-950 font-bold text-sm">→</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 text-center">
+                <p class="text-white/30 text-sm">© 2026 Wisdom Hotel.luxury. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Customer Care Button -->
+    <a href="#" class="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-gold-400 to-gold-500 text-navy-950 px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        Customer Care
+    </a>
+
+    <!-- Tawk.to Script -->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6a21922693e66a1c296d7d63/1jq9i5ple';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('bg-navy-950/95', 'shadow-lg');
+            else navbar.classList.remove('bg-navy-950/95', 'shadow-lg');
+        });
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+        closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.remove('open')));
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in, .slide-left, .slide-right').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
